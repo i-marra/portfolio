@@ -108,13 +108,14 @@ $$T_2 \approx 50 + \frac{395.94 - 392.0}{398.3 - 392.0}(55 - 50) = 50 + \frac{3.
 
 ### R-1234yf state table
 
-| State | Description | P (bar) | T / phase | h (kJ/kg) | s (kJ/kg·K) | v (m³/kg) |
-|---|---|---|---|---|---|---|
-| 1 | Sat. vapor, compressor inlet | 3.731 | 5 °C, sat. vapor | 366.52 | 1.5987 | 0.048235 |
-| 2s | Isentropic discharge | 13.023 | two-phase, x = 0.972 | 388.59 | 1.5987 | — |
-| 2 | Actual discharge | 13.023 | superheated, ≈ 53 °C | 395.94 | — | — |
-| 3 | Sat. liquid, condenser outlet | 13.023 | 50 °C, sat. liquid | 269.85 | 1.2312 | 0.001010 |
-| 4 | Expansion-valve outlet | 3.731 | two-phase, x = 0.396 | 269.85 | — | — |
+| State | Description | P (bar) | T (°C) | Phase | h (kJ/kg) | s (kJ/kg·K) | v (m³/kg) |
+|:---:|:---|:---:|:---:|:---|:---:|:---:|:---:|
+| 1 | Sat. vapor, compressor inlet | 3.731 | 5 | Saturated vapor | 366.52 | 1.5987 | 0.048235 |
+| 2s | Isentropic discharge | 13.023 | 50 | Two-phase, x = 0.972 | 388.59 | 1.5987 | — |
+| 2 | Actual discharge | 13.023 | ≈ 53 | Superheated vapor | 395.94 | — | — |
+| 3 | Sat. liquid, condenser outlet | 13.023 | 50 | Saturated liquid | 269.85 | 1.2312 | 0.001010 |
+| 4 | Expansion-valve outlet | 3.731 | 5 | Two-phase, x = 0.396 | 269.85 | — | — |
+
 
 ## Part C: System Performance
 
