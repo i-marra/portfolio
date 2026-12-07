@@ -1,4 +1,5 @@
 ---
+layout: project
 title: Automobile A/C Refrigerant Conversion (R-134a to R-1234yf)
 description: Thermodynamic comparison of a vapor-compression A/C cycle before and after switching refrigerants, holding cooling capacity and saturation temperatures fixed.
 technologies: Thermodynamics, Refrigeration Cycles, Property Tables
