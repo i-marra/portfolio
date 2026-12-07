@@ -7,6 +7,27 @@ imagealt: Describe your picture here
 featured: false
 ---
 
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']]
+  },
+  startup: {
+    ready: () => {
+      document.querySelectorAll('script[type^="math/tex"]').forEach(s => {
+        const display = s.type.includes('display');
+        const el = document.createElement(display ? 'div' : 'span');
+        el.textContent = display ? '\\[' + s.textContent + '\\]' : '\\(' + s.textContent + '\\)';
+        s.replaceWith(el);
+      });
+      MathJax.startup.defaultReady();
+    }
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+
 **Course:** MAE 2210
 
 ## Objective
@@ -20,80 +41,69 @@ Redesign an automobile air-conditioning system to use R-1234yf instead of R-134a
 | Condenser saturation temperature | 50 °C |
 | Compressor inlet / condenser outlet | Sat. vapor / sat. liquid |
 | Compressor isentropic efficiency | 0.75 |
-| Expansion valve | Isenthalpic (h4 = h3) |
+| Expansion valve | Isenthalpic ($$h_4 = h_3$$) |
 
 All R-1234yf properties come from the supplied course property tables. Absolute pressures are used throughout.
 
 ## Part A: Operating Pressures
 
-```
-P1 = P4 = Psat(5 °C)  = 3.731 bar
-P2 = P3 = Psat(50 °C) = 13.023 bar
+$$P_1 = P_4 = P_{sat}(5^\circ\text{C}) = 3.731\ \text{bar}$$
 
-        P2     13.023 bar
-r_p = ----- = ------------ = 3.49       (R-134a: 3.64, a 4.1% drop)
-        P1      3.731 bar
-```
+$$P_2 = P_3 = P_{sat}(50^\circ\text{C}) = 13.023\ \text{bar}$$
+
+$$r_p = \frac{P_2}{P_1} = \frac{13.023\ \text{bar}}{3.731\ \text{bar}} = 3.49$$
+
+The R-134a pressure ratio is 3.64, so the change is:
+
+$$\frac{3.49 - 3.64}{3.64} \times 100\% = -4.1\%$$
 
 ## Part B: The Four States
 
-**State 1** (saturated vapor, 5 °C), read from the table:
+### State 1: saturated vapor at 5 °C
 
-```
-h1 = 366.52 kJ/kg    s1 = 1.5987 kJ/(kg·K)    v1 = 0.048235 m³/kg
-```
+Read directly from the table:
 
-**State 3** (saturated liquid, 50 °C):
+$$h_1 = 366.52\ \text{kJ/kg}, \qquad s_1 = 1.5987\ \text{kJ/(kg}\cdot\text{K)}, \qquad v_1 = 0.048235\ \text{m}^3\text{/kg}$$
 
-```
-h3 = 269.85 kJ/kg
-```
+### State 3: saturated liquid at 50 °C
 
-**State 4** (isenthalpic expansion, h4 = h3 = 269.85 kJ/kg). At 5 °C: hf = 206.51, hg = 366.52 kJ/kg.
+$$h_3 = h_f(50^\circ\text{C}) = 269.85\ \text{kJ/kg}$$
 
-```
-hfg = 366.52 - 206.51 = 160.01 kJ/kg
+### State 4: after the expansion valve
 
-        h4 - hf     269.85 - 206.51
-x4 = ---------- = ----------------- = 0.396
-         hfg            160.01
-```
+The valve is isenthalpic, so $$h_4 = h_3 = 269.85\ \text{kJ/kg}$$ at $$P_4 = 3.731\ \text{bar}$$. At 5 °C, $$h_f = 206.51$$ and $$h_g = 366.52\ \text{kJ/kg}$$.
 
-**State 2s** (isentropic discharge, s2s = s1 = 1.5987 at P2 = 13.023 bar).
+$$h_{fg} = h_g - h_f = 366.52 - 206.51 = 160.01\ \text{kJ/kg}$$
 
-First check the region. At 50 °C: sf = 1.2312, sg = 1.6092 kJ/(kg·K).
+$$x_4 = \frac{h_4 - h_f}{h_{fg}} = \frac{269.85 - 206.51}{160.01} = 0.396$$
 
-```
-s1 = 1.5987  <  sg(50 °C) = 1.6092
-```
+State 4 is a two-phase mixture, about 39.6% vapor by mass (R-134a: 32.9%).
 
-Because s1 < sg, state 2s is **inside the saturation dome** (a two-phase mixture), so the superheated table can't be used. Use quality instead. At 50 °C: hf = 269.85, hg = 391.98, hfg = 122.13 kJ/kg.
+### State 2s: isentropic compressor discharge
 
-```
-         s1 - sf        1.5987 - 1.2312     0.3675
-x2s = ------------- = ------------------- = -------- = 0.972
-        sg - sf         1.6092 - 1.2312     0.3780
+Here $$s_{2s} = s_1 = 1.5987\ \text{kJ/(kg}\cdot\text{K)}$$ at $$P_2 = 13.023\ \text{bar}$$.
 
-h2s = hf + x2s * hfg = 269.85 + (0.972)(122.13) = 388.59 kJ/kg
-```
+**First check the region.** At 50 °C the table gives $$s_f = 1.2312$$ and $$s_g = 1.6092\ \text{kJ/(kg}\cdot\text{K)}$$:
 
-**State 2** (actual discharge). Solve ηc = (h2s - h1)/(h2 - h1) for h2:
+$$s_1 = 1.5987 < s_g(50^\circ\text{C}) = 1.6092$$
 
-```
-                  h2s - h1                  388.59 - 366.52
-h2 = h1 + ---------------- = 366.52 + ------------------- 
-                   ηc                          0.75
+Because $$s_1 < s_g$$, **state 2s is inside the saturation dome** (a two-phase mixture), so the superheated table can't be used. Find the quality from entropy instead. At 50 °C, $$h_f = 269.85$$, $$h_g = 391.98$$ and $$h_{fg} = 122.13\ \text{kJ/kg}$$.
 
-   = 366.52 + 22.07/0.75 = 366.52 + 29.42 = 395.94 kJ/kg
-```
+$$x_{2s} = \frac{s_1 - s_f}{s_g - s_f} = \frac{1.5987 - 1.2312}{1.6092 - 1.2312} = \frac{0.3675}{0.3780} = 0.972$$
 
-Since h2 = 395.94 > hg(50 °C) = 391.98 kJ/kg, the actual discharge is slightly superheated. Interpolating in the 13 bar superheated block (h = 392.0 at 50 °C, 398.3 at 55 °C):
+$$h_{2s} = h_f + x_{2s}\,h_{fg} = 269.85 + (0.972)(122.13) = 388.59\ \text{kJ/kg}$$
 
-```
-                 395.94 - 392.0
-T2 ≈ 50 + ---------------------- (55 - 50) = 50 + (3.94/6.30)(5) ≈ 53 °C
-                398.3 - 392.0
-```
+### State 2: actual compressor discharge
+
+Solve $$\eta_c = \dfrac{h_{2s} - h_1}{h_2 - h_1}$$ for $$h_2$$:
+
+$$h_2 = h_1 + \frac{h_{2s} - h_1}{\eta_c} = 366.52 + \frac{388.59 - 366.52}{0.75} = 366.52 + \frac{22.07}{0.75}$$
+
+$$h_2 = 366.52 + 29.42 = 395.94\ \text{kJ/kg}$$
+
+Since $$h_2 = 395.94 > h_g(50^\circ\text{C}) = 391.98\ \text{kJ/kg}$$, the actual discharge is slightly superheated. Interpolating in the 13 bar superheated block ($$h = 392.0$$ at 50 °C and $$398.3$$ at 55 °C):
+
+$$T_2 \approx 50 + \frac{395.94 - 392.0}{398.3 - 392.0}(55 - 50) = 50 + \frac{3.94}{6.30}(5) \approx 53^\circ\text{C}$$
 
 ### R-1234yf state table
 
@@ -107,33 +117,33 @@ T2 ≈ 50 + ---------------------- (55 - 50) = 50 + (3.94/6.30)(5) ≈ 53 °C
 
 ## Part C: System Performance
 
-```
-Refrigeration effect:
-q_e = h1 - h4 = 366.52 - 269.85 = 96.67 kJ/kg
+**Refrigeration effect**
 
-Mass flow rate:
-         Q_e        6.50 kW
-m  =  ------- = --------------- = 0.06724 kg/s
-         q_e     96.67 kJ/kg
+$$q_e = h_1 - h_4 = 366.52 - 269.85 = 96.67\ \text{kJ/kg}$$
 
-Compressor power:
-W_c = m (h2 - h1) = (0.06724 kg/s)(29.42 kJ/kg) = 1.978 kW
+**Mass flow rate**
 
-Cooling COP:
-          Q_e       6.50 kW
-COP_R = ------- = ----------- = 3.29
-          W_c      1.978 kW
+$$\dot{m} = \frac{\dot{Q}_e}{q_e} = \frac{6.50\ \text{kW}}{96.67\ \text{kJ/kg}} = 0.06724\ \text{kg/s}$$
 
-Condenser heat rejection:
-Q_c = Q_e + W_c = 6.50 + 1.978 = 8.48 kW
+**Compressor power**
 
-Compressor inlet volume flow:
-V1 = m * v1 = (0.06724 kg/s)(0.048235 m³/kg) = 0.003243 m³/s = 11.68 m³/h
-```
+$$\dot{W}_c = \dot{m}\,(h_2 - h_1) = (0.06724\ \text{kg/s})(29.42\ \text{kJ/kg}) = 1.978\ \text{kW}$$
+
+**Cooling COP**
+
+$$\text{COP}_R = \frac{\dot{Q}_e}{\dot{W}_c} = \frac{6.50\ \text{kW}}{1.978\ \text{kW}} = 3.29$$
+
+**Condenser heat rejection**
+
+$$\dot{Q}_c = \dot{Q}_e + \dot{W}_c = 6.50 + 1.978 = 8.48\ \text{kW}$$
+
+**Compressor inlet volume flow**
+
+$$\dot{V}_1 = \dot{m}\,v_1 = (0.06724\ \text{kg/s})(0.048235\ \text{m}^3\text{/kg}) = 0.003243\ \text{m}^3\text{/s} = 11.68\ \text{m}^3\text{/h}$$
 
 ## Part D: Comparison with R-134a
 
-Percent change = (R-1234yf − R-134a) / R-134a × 100%.
+Percent change is (R-1234yf − R-134a) / R-134a × 100%.
 
 | Quantity | Units | R-134a | R-1234yf | Change |
 |---|---|---|---|---|
@@ -151,13 +161,37 @@ Percent change = (R-1234yf − R-134a) / R-134a × 100%.
 
 *Enthalpies use different reference states for each refrigerant, so absolute values aren't directly comparable.
 
-**Displacement.** With the same speed and volumetric efficiency:
+**Mass flow change**
 
-```
-Vd,yf      V1,yf      11.68
-------- = -------- = ------- = 1.146   (about 14.6% more displacement)
-Vd,134a   V1,134a     10.19
-```
+$$\Delta\dot{m} = \frac{0.06724 - 0.05031}{0.05031} \times 100\% = +33.6\%$$
+
+**Volume flow change**
+
+$$\Delta\dot{V}_1 = \frac{11.68 - 10.19}{10.19} \times 100\% = +14.6\%$$
+
+**Compressor displacement** (same speed and volumetric efficiency):
+
+$$\frac{V_{d,yf}}{V_{d,134a}} = \frac{\dot{V}_{1,yf}}{\dot{V}_{1,134a}} = \frac{11.68}{10.19} = 1.146$$
+
+The compressor needs about 14.6% more displacement.
+
+**Compressor power**
+
+$$\frac{1.978 - 1.79}{1.79} \times 100\% = +10.5\%$$
+
+**Cooling COP**
+
+$$\frac{3.29 - 3.63}{3.63} \times 100\% = -9.5\%$$
+
+**Condenser heat rejection**
+
+$$\frac{8.48 - 8.29}{8.29} \times 100\% = +2.3\%$$
+
+**Operating pressures**
+
+$$\Delta P_{evap} = 3.731 - 3.626 = +0.105\ \text{bar}\ (+2.9\%)$$
+
+$$\Delta P_{cond} = 13.023 - 13.189 = -0.166\ \text{bar}\ (-1.3\%)$$
 
 ## Discussion: Why the Hardware Has to Change
 
@@ -165,7 +199,7 @@ Even with the same cooling capacity and evaporator temperature, each kilogram of
 
 The expansion valve must pass 34% more mass flow across a slightly different pressure drop (13.023 to 3.731 bar rather than 13.189 to 3.626 bar), and the flash quality at its outlet rises from 0.329 to 0.396. Its sizing and control have to be re-matched. The condenser also rejects about 2.3% more heat.
 
-For R-1234yf, s1 is below sg at the condenser pressure, so ideal compression ends inside the saturation dome. The real compressor, with losses, discharges slightly superheated vapor at about 53 °C.
+For R-1234yf, $$s_1$$ is below $$s_g$$ at the condenser pressure, so ideal compression ends inside the saturation dome. The real compressor, with losses, discharges slightly superheated vapor at about 53 °C.
 
 ## Assumptions
 
@@ -173,4 +207,3 @@ For R-1234yf, s1 is below sg at the condenser pressure, so ideal compression end
 - Saturated vapor enters the compressor and saturated liquid leaves the condenser.
 - Isenthalpic expansion valve and 75% compressor isentropic efficiency for both refrigerants.
 - Evaporator and condenser saturation temperatures held fixed during the conversion.
-
