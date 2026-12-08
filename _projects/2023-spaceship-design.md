@@ -62,7 +62,7 @@ A pedestrian bridge must span 12 m and carry 30 kN while using as little steel a
 - The 30 kN is a distributed pedestrian load, delivered to the bottom-chord joints of the two trusses (**15 kN per truss**: 2.5 kN at each interior joint, 1.25 kN at each end).
 - Members are two-force members joined by frictionless pins.
 - **Self-weight** is included: half of each member's weight goes to each of its end joints.
-- Material: A36 structural steel, E = 200 GPa, yield strength 250 MPa, density 7850 kg/m$^3$.
+- Material: A36 structural steel, E = 200 GPa, yield strength 250 MPa, density 7850 kg/m\(^3\).
 - Members are round hollow tubes. The three sizes are **trial sizes chosen for this analysis**, not catalog sizes.
 - Compression members are pinned at both ends (K = 1) and braced against sideways buckling at the joints by the deck cross-beams.
 - The deck, railings and joint hardware are not modeled.
@@ -82,7 +82,7 @@ Masses are for the whole bridge, with every member sized individually from the s
 
 ![Dimensioned Parker truss with tube schedule]({{ "/assets/images/final-drawing.png" | relative_url }})
 
-Setup: 12 m span, 6 panels of 2.0 m. One side truss carries 15 kN (30 kN split between 2 trusses). Top-chord joints U1, U2, U3 are 2.0, 2.7, 3.0 m high. Steel: E = 200 GPa, yield 250 MPa, density 7850 kg/m$^3$. Tension is positive, compression negative. The truss is symmetric, so only L0, L1, L2, L3, U1, U2, U3 are solved.
+Setup: 12 m span, 6 panels of 2.0 m. One side truss carries 15 kN (30 kN split between 2 trusses). Top-chord joints U1, U2, U3 are 2.0, 2.7, 3.0 m high. Steel: E = 200 GPa, yield 250 MPa, density 7850 kg/m\(^3\). Tension is positive, compression negative. The truss is symmetric, so only L0, L1, L2, L3, U1, U2, U3 are solved.
 
 
 | Member | Qty | dx (m) | dy (m) | Length L (m) | cos | sin |
@@ -210,7 +210,7 @@ $$0.1483\,t_2 - 0.8036\,d_2 = -1.3050$$
 $$t_2 = -7.905\ \text{kN}\ \text{(compression)} \qquad d_2 = 0.165\ \text{kN}\ \text{(tension)}$$
 
 ### Joint L3 (midspan, symmetric)
-$\sum F_x = 0$ is satisfied by symmetry.
+\(\sum F_x = 0\) is satisfied by symmetry.
 
 $$\sum F_y = 0:\quad v_3 - 2\,d_2\sin\theta - P = 0 \;\Rightarrow\; v_3 = 2.5597 + 2(0.165)(-0.8036) = 2.295\ \text{kN}\ \text{(tension)}$$
 
@@ -260,7 +260,7 @@ $$FS_y = \frac{\sigma_y\,A}{|F|} \qquad P_{cr} = \frac{\pi^2 E I}{L^2} \qquad FS
 | U1-L2 | 1.710 | 28.3 | - | 16.54 | - | 16.54 |
 | U2-L3 | 0.165 | 28.3 | - | 171.65 | - | 171.65 |
 
-**Minimum factor of safety = 2.32** (required 2.0): the governing member is U1-U2 in buckling. D/t is at most 25, well under the local-buckling limit $0.11\,E/\sigma_y = 88$.
+**Minimum factor of safety = 2.32** (required 2.0): the governing member is U1-U2 in buckling. D/t is at most 25, well under the local-buckling limit \(0.11\,E/\sigma_y = 88\).
 
 Worked example, U1-U2 (40 x 2 mm pipe):
 
@@ -293,7 +293,7 @@ $$\delta = \sum \frac{F\,f\,L}{A\,E} \qquad (\text{qty} \times \text{the term fo
 | U2-L3 | 2 | 0.165 | 0.4356 | 3,360 | 113.1 | 0.0213 |
 | **Total** | | | | | | **4.20** |
 
-Midspan deflection = **4.20 mm**, below the 25 mm limit. (Units: $F$ in kN, $L$ in mm, $A$ in mm$^2$, $E = 200$ kN/mm$^2$, so each term comes out in mm.)
+Midspan deflection = **4.20 mm**, below the 25 mm limit. (Units: \(F\) in kN, \(L\) in mm, \(A\) in mm\(^2\), \(E = 200\) kN/mm\(^2\), so each term comes out in mm.)
 
 ## 11. Mass
 
