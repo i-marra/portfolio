@@ -80,7 +80,7 @@ Masses are for the whole bridge, with every member sized individually from the s
 
 ## 5. Geometry and dimensioned drawing
 
-![Dimensioned Parker truss with tube schedule]({{ "/assets/images/final-drawing.png" | relative_url }})
+![Dimensioned Parker truss with tube schedule]({{ "/assets/images/dimensions.png" | relative_url }})
 
 Setup: 12 m span, 6 panels of 2.0 m. One side truss carries 15 kN (30 kN split between 2 trusses). Top-chord joints U1, U2, U3 are 2.0, 2.7, 3.0 m high. Steel: E = 200 GPa, yield 250 MPa, density 7850 kg/m\(^3\). Tension is positive, compression negative. The truss is symmetric, so only L0, L1, L2, L3, U1, U2, U3 are solved.
 
