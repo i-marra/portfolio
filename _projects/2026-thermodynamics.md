@@ -83,7 +83,7 @@ State 4 is a two-phase mixture, about 39.6% vapor by mass (R-134a: 32.9%).
 
 Here $$s_{2s} = s_1 = 1.5987\ \text{kJ/(kg}\cdot\text{K)}$$ at $$P_2 = 13.023\ \text{bar}$$.
 
-**First check the region.** At 50 °C the table gives $$s_f = 1.2312$$ and $$s_g = 1.6092\ \text{kJ/(kg}\cdot\text{K)}$$:
+**Region check.** At 50 °C the table gives $$s_f = 1.2312$$ and $$s_g = 1.6092\ \text{kJ/(kg}\cdot\text{K)}$$:
 
 $$s_1 = 1.5987 < s_g(50^\circ\text{C}) = 1.6092$$
 
