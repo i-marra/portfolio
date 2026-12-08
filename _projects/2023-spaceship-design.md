@@ -167,6 +167,8 @@ $$\sum F_y = 0:\quad A_y = 15.6040 - 7.8020 = 7.8020\ \text{kN} \qquad A_x = 0$$
 
 ![Parker truss member forces]({{ "/assets/images/weights.png" | relative_url }})
 
+![Individual FBDs]({{ "/assets/images/fbds.png" | relative_url }})
+
 ### Joint L0
 
 $$\sum F_y = 0:\quad A_y - P + e\sin\theta = 0 \;\Rightarrow\; e = \frac{P - A_y}{\sin\theta} = \frac{1.2916 - 7.8020}{0.7071} = -9.207\ \text{kN}\ \text{(compression)}$$
