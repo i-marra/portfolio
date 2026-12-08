@@ -76,7 +76,7 @@ A pedestrian bridge must span 12 m and carry 30 kN while using as little steel a
 | Warren with verticals | Alternating diagonals | 142.3 kg |
 | **Parker** | Pratt web with a top chord that is deepest at midspan, where bending moment peaks | **123.1 kg** |
 
-Masses are for the whole bridge, with every member sized individually from the same tube list and the same safety factor, so the differences come from the layout alone. All four have 21 members. The Parker is lightest because the deeper midspan section lowers the chord forces where the moment is largest, and its diagonals are in tension, so they can be thin. The Howe is heaviest because its long diagonals are in compression and are sized by buckling. I dropped the K truss because, with only 15 kN per truss, its extra members add mass without much benefit.
+Masses are for the whole bridge, with every member sized individually from the same tube list and the same safety factor, so the differences come from the layout alone. All four have 21 members. The Parker is lightest because the deeper midspan section lowers the chord forces where the moment is largest, and its diagonals are in tension, so they can be thin. The Howe is heaviest because its long diagonals are in compression and are sized by buckling.
 
 ## 5. Geometry and dimensioned drawing
 
