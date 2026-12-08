@@ -154,14 +154,14 @@ Percent change is (R-1234yf − R-134a) / R-134a × 100%.
 | Pressure ratio | — | 3.64 | 3.49 | −4.1% |
 | Refrigeration effect | kJ/kg | 129.20 | 96.67 | −25.2% |
 | Refrigerant mass flow rate | kg/s | 0.05031 | 0.06724 | +33.6% |
-| Compressor discharge enthalpy | kJ/kg | 286.22 | 395.94 | n/a* |
+| Compressor discharge enthalpy | kJ/kg | 286.22 | 395.94 | — |
 | Compressor power | kW | 1.79 | 1.98 | +10.5% |
 | Cooling COP | — | 3.63 | 3.29 | −9.5% |
 | Condenser heat rejection | kW | 8.29 | 8.48 | +2.3% |
 | Compressor inlet volume flow | m³/h | 10.19 | 11.68 | +14.6% |
 | Required compressor displacement | — | 1.00 (ref.) | 1.146 | +14.6% |
 
-*Enthalpies use different reference states for each refrigerant, so absolute values aren't directly comparable.
+
 
 **Mass flow change**
 
