@@ -43,7 +43,7 @@ A pedestrian bridge must span 12 m and carry 30 kN while using as little steel a
 - The 30 kN is a distributed pedestrian load, delivered to the bottom-chord joints of the two trusses (**15 kN per truss**: 2.5 kN at each interior joint, 1.25 kN at each end).
 - Members are two-force members joined by frictionless pins.
 - **Self-weight** is included: half of each member's weight goes to each of its end joints.
-- Material: A36 structural steel, E = 200 GPa, yield strength 250 MPa, density 7850 kg/m3.
+- Material: A36 structural steel, E = 200 GPa, yield strength 250 MPa, density 7850 kg/m$^3$.
 - Members are round hollow tubes. The three sizes are **trial sizes chosen for this analysis**, not catalog sizes.
 - Compression members are pinned at both ends (K = 1) and braced against sideways buckling at the joints by the deck cross-beams.
 - The deck, railings and joint hardware are not modeled.
@@ -63,7 +63,7 @@ Masses are for the whole bridge, with every member sized individually from the s
 
 ![Dimensioned Parker truss with tube schedule]({{ "/assets/images/final-drawing.png" | relative_url }})
 
-Setup: 12 m span, 6 panels of 2.0 m. One side truss carries 15 kN (30 kN split between 2 trusses). Top-chord joints U1, U2, U3 are 2.0, 2.7, 3.0 m high. Steel: E = 200 GPa, yield 250 MPa, density 7850 kg/m3. Tension is positive, compression negative. The truss is symmetric, so only L0, L1, L2, L3, U1, U2, U3 are solved.
+Setup: 12 m span, 6 panels of 2.0 m. One side truss carries 15 kN (30 kN split between 2 trusses). Top-chord joints U1, U2, U3 are 2.0, 2.7, 3.0 m high. Steel: E = 200 GPa, yield 250 MPa, density 7850 kg/m$^3$. Tension is positive, compression negative. The truss is symmetric, so only L0, L1, L2, L3, U1, U2, U3 are solved.
 
 
 | Member | Qty | dx (m) | dy (m) | Length L (m) | cos | sin |
@@ -81,9 +81,9 @@ Setup: 12 m span, 6 panels of 2.0 m. One side truss carries 15 kN (30 kN split b
 | U2-L3 | 2 | 2.00 | -2.70 | 3.3601 | 0.5952 | -0.8036 |
 
 Example (member U1-U2, from U1 at (2, 2.0) to U2 at (4, 2.7)):
-```
-L = sqrt(2.0² + 0.7²) = 2.1190 m      cos = 2.0 / 2.1190 = 0.9439      sin = 0.7 / 2.1190 = 0.3304
-```
+$$L = \sqrt{2.0^2 + 0.7^2} = 2.1190\ \text{m}$$
+
+$$\cos\theta = \frac{2.0}{2.1190} = 0.9439 \qquad \sin\theta = \frac{0.7}{2.1190} = 0.3304$$
 
 ## 6. Sections and member weights
 
@@ -96,12 +96,10 @@ L = sqrt(2.0² + 0.7²) = 2.1190 m      cos = 2.0 / 2.1190 = 0.9439      sin = 0
 | diagonal | 20 x 2 | 113.1 | 4,637 |
 
 Section formulas:
-```
-       π (D² − d²)               π (D⁴ − d⁴)
-A  =  ─────────────        I  =  ─────────────        d = D − 2t
-            4                           64
-```
-Weight of one member = density × A × L × g:
+$$A = \frac{\pi\,(D^2 - d^2)}{4} \qquad I = \frac{\pi\,(D^4 - d^4)}{64} \qquad d = D - 2t$$
+Weight of one member:
+
+$$W = \rho\,A\,L\,g$$
 
 | Member | Weight (kN) |
 |---|---|
@@ -137,70 +135,61 @@ Deck load: 15 kN ÷ 6 panels = 2.5 kN at each interior bottom joint, 1.25 kN at 
 
 Joints L4, L5, L6, U4, U5 mirror L2, L1, L0, U2, U1.
 
-```
-Total load = 15.6040 kN
-Sum of moments about L0:   By (12) = Σ P·x
-                          By (12) = 93.624
-                          By = 7.8020 kN
-Sum of vertical forces:   Ay = 15.6040 − 7.8020 = 7.8020 kN       Ax = 0
-```
+$$\text{Total load} = 15.6040\ \text{kN}$$
+
+$$\sum M_{L0} = 0:\quad B_y(12) = \sum P\,x = 93.624 \quad\Rightarrow\quad B_y = 7.8020\ \text{kN}$$
+
+$$\sum F_y = 0:\quad A_y = 15.6040 - 7.8020 = 7.8020\ \text{kN} \qquad A_x = 0$$
 
 ## 8. Member forces (method of joints)
 
 ![Parker truss member forces]({{ "/assets/images/parker-forces.png" | relative_url }})
 
 ### Joint L0
-```
-Sum Fy = 0:   Ay − P + e·sin = 0   →   e = (P − Ay) / sin
-              e = (1.2916 − 7.8020) / 0.7071 = -9.207 kN   (compression)
-Sum Fx = 0:   a + e·cos = 0   →   a = −(-9.207)(0.7071) = 6.510 kN   (tension)
-```
+$$\sum F_y = 0:\quad A_y - P + e\sin\theta = 0 \;\Rightarrow\; e = \frac{P - A_y}{\sin\theta} = \frac{1.2916 - 7.8020}{0.7071} = -9.207\ \text{kN}\ \text{(compression)}$$
+
+$$\sum F_x = 0:\quad a + e\cos\theta = 0 \;\Rightarrow\; a = -(-9.207)(0.7071) = 6.510\ \text{kN}\ \text{(tension)}$$
 ### Joint L1
-```
-Sum Fx = 0:   −a + b = 0   →   b = 6.510 kN   (tension)
-Sum Fy = 0:   v1 − P = 0   →   v1 = 2.526 kN   (tension)
-```
+$$\sum F_x = 0:\quad -a + b = 0 \;\Rightarrow\; b = 6.510\ \text{kN}\ \text{(tension)}$$
+
+$$\sum F_y = 0:\quad v_1 - P = 0 \;\Rightarrow\; v_1 = 2.526\ \text{kN}\ \text{(tension)}$$
 ### Joint U1 (two unknowns, t1 and d1)
-```
-Sum Fx:   t1·cos(t1) + d1·cos(d1) = e·cos(e)
-Sum Fy:   t1·sin(t1) + d1·sin(d1) = e·sin(e) + v1 + P
-  0.9439 t1 + 0.7071 d1 = -6.5104
-  0.3304 t1 + (-0.7071) d1 = -3.9110
-Solving the two equations together:
-  t1 = -8.179 kN   (compression)
-  d1 = 1.710 kN   (tension)
-```
+$$\sum F_x:\quad t_1\cos\theta_{t1} + d_1\cos\theta_{d1} = e\cos\theta_e$$
+
+$$\sum F_y:\quad t_1\sin\theta_{t1} + d_1\sin\theta_{d1} = e\sin\theta_e + v_1 + P$$
+
+$$0.9439\,t_1 + 0.7071\,d_1 = -6.5104$$
+
+$$0.3304\,t_1 - 0.7071\,d_1 = -3.9110$$
+
+$$t_1 = -8.179\ \text{kN}\ \text{(compression)} \qquad d_1 = 1.710\ \text{kN}\ \text{(tension)}$$
 ### Joint L2
-```
-Sum Fx = 0:   −b + c − d1·cos(d1) = 0   →   c = 6.510 + (1.710)(0.7071) = 7.720 kN   (tension)
-Sum Fy = 0:   v2 − d1·sin(d1) − P = 0   →   v2 = 2.5415 + (1.710)(-0.7071) = 1.332 kN   (tension)
-```
+$$\sum F_x = 0:\quad -b + c - d_1\cos\theta = 0 \;\Rightarrow\; c = 6.510 + (1.710)(0.7071) = 7.720\ \text{kN}\ \text{(tension)}$$
+
+$$\sum F_y = 0:\quad v_2 - d_1\sin\theta - P = 0 \;\Rightarrow\; v_2 = 2.5415 + (1.710)(-0.7071) = 1.332\ \text{kN}\ \text{(tension)}$$
 ### Joint U2 (two unknowns, t2 and d2)
-```
-Sum Fx:   t2·cos(t2) + d2·cos(d2) = t1·cos(t1)
-Sum Fy:   t2·sin(t2) + d2·sin(d2) = t1·sin(t1) + v2 + P
-  0.9889 t2 + 0.5952 d2 = -7.7195
-  0.1483 t2 + (-0.8036) d2 = -1.3050
-  t2 = -7.905 kN   (compression)
-  d2 = 0.165 kN   (tension)
-```
+$$\sum F_x:\quad t_2\cos\theta_{t2} + d_2\cos\theta_{d2} = t_1\cos\theta_{t1}$$
+
+$$\sum F_y:\quad t_2\sin\theta_{t2} + d_2\sin\theta_{d2} = t_1\sin\theta_{t1} + v_2 + P$$
+
+$$0.9889\,t_2 + 0.5952\,d_2 = -7.7195$$
+
+$$0.1483\,t_2 - 0.8036\,d_2 = -1.3050$$
+
+$$t_2 = -7.905\ \text{kN}\ \text{(compression)} \qquad d_2 = 0.165\ \text{kN}\ \text{(tension)}$$
 ### Joint L3 (midspan, symmetric)
-```
-Sum Fx = 0 is satisfied by symmetry.
-Sum Fy = 0:   v3 − 2·d2·sin(d2) − P = 0
-              v3 = 2.5597 + 2(0.165)(-0.8036) = 2.295 kN   (tension)
-```
+$\sum F_x = 0$ is satisfied by symmetry.
+
+$$\sum F_y = 0:\quad v_3 - 2\,d_2\sin\theta - P = 0 \;\Rightarrow\; v_3 = 2.5597 + 2(0.165)(-0.8036) = 2.295\ \text{kN}\ \text{(tension)}$$
 ### Joint U3 (check)
-```
-Sum Fy = −2·t2·sin(t2) − v3 − P = −2(-7.905)(0.1483) − 2.295 − 0.0502 = -0.0000  ≈ 0   ✓
-```
+$$\sum F_y = -2\,t_2\sin\theta - v_3 - P = -2(-7.905)(0.1483) - 2.295 - 0.0502 \approx 0 \quad\checkmark$$
 
 Check by the method of sections (cut through U2-U3, U2-L3, L2-L3, moments about L3):
-```
-M about L3 = Ay(6) − [P_L0(6) + P_L1(4) + P_L2(2) + P_U1(4) + P_U2(2)] = 23.453 kN·m
-Lever arm of U2-U3 about L3 = |cos·(y_U2 − 0) − (x_U2 − 6)·sin| = 2.9668 m
-F(U2-U3) = −M / d = −23.453 / 2.9668 = -7.905 kN   ✓ matches the joint result
-```
+$$M_{L3} = A_y(6) - \left[P_{L0}(6) + P_{L1}(4) + P_{L2}(2) + P_{U1}(4) + P_{U2}(2)\right] = 23.453\ \text{kN·m}$$
+
+$$d = \left|\cos\theta\,(y_{U2} - 0) - (x_{U2} - 6)\sin\theta\right| = 2.9668\ \text{m}$$
+
+$$F_{U2\text{-}U3} = -\frac{M}{d} = -\frac{23.453}{2.9668} = -7.905\ \text{kN} \quad\checkmark \text{ matches the joint result}$$
 
 ### Member forces
 
@@ -220,13 +209,7 @@ F(U2-U3) = −M / d = −23.453 / 2.9668 = -7.905 kN   ✓ matches the joint res
 
 ## 9. Stress, buckling and factor of safety
 
-```
-Yielding:    FS_y = σ_y · A / |F|
-
-                    π² E I
-Buckling:   P_cr = ────────         FS_b = P_cr / |F|        (pinned ends, K = 1)
-                      L²
-```
+$$FS_y = \frac{\sigma_y\,A}{|F|} \qquad P_{cr} = \frac{\pi^2 E I}{L^2} \qquad FS_b = \frac{P_{cr}}{|F|} \quad (\text{pinned ends, } K = 1)$$
 
 | Member | Force (kN) | Yield force (kN) | P_cr (kN) | FS (yield) | FS (buckling) | Governing FS |
 |---|---|---|---|---|---|---|
@@ -242,27 +225,22 @@ Buckling:   P_cr = ────────         FS_b = P_cr / |F|        (pi
 | U1-L2 | 1.710 | 28.3 | - | 16.54 | - | 16.54 |
 | U2-L3 | 0.165 | 28.3 | - | 171.65 | - | 171.65 |
 
-**Minimum factor of safety = 2.32** (required 2.0): the governing member is U1-U2 in buckling. D/t is at most 25, well under the local-buckling limit 0.11 E / σ_y = 88.
+**Minimum factor of safety = 2.32** (required 2.0): the governing member is U1-U2 in buckling. D/t is at most 25, well under the local-buckling limit $0.11\,E/\sigma_y = 88$.
 
 Worked example, U1-U2 (40 x 2 mm pipe):
-```
-A = π(40² − 36.000²)/4 = 238.8 mm²        I = π(40⁴ − 36.000⁴)/64 = 43,216 mm⁴
-Yield force = 250 × 238.8 = 59.7 kN
-            π² (200,000)(43,216)
-P_cr  =  ─────────────────────────  = 19.00 kN
-                 (2119)²
-FS_b = 19.00 / 8.179 = 2.32   ✓ > 2.0
-```
+$$A = \frac{\pi\,(40^2 - 36^2)}{4} = 238.8\ \text{mm}^2 \qquad I = \frac{\pi\,(40^4 - 36^4)}{64} = 43{,}216\ \text{mm}^4$$
+
+$$\text{Yield force} = 250 \times 238.8 = 59.7\ \text{kN}$$
+
+$$P_{cr} = \frac{\pi^2\,(200{,}000)(43{,}216)}{(2119)^2} = 19.00\ \text{kN}$$
+
+$$FS_b = \frac{19.00}{8.179} = 2.32 \quad\checkmark\ > 2.0$$
 
 ## 10. Vertical deflection (unit-load method)
 
-Remove the real loads and apply 1 kN down at L3. Reactions are 0.5 kN each. Solve the joints exactly as in Section 4, with P = 1 at L3 and 0 elsewhere, to get f (kN per kN):
+Remove the real loads and apply 1 kN down at L3. Reactions are 0.5 kN each. Solve the joints exactly as in Section 8, with P = 1 at L3 and 0 elsewhere, to get f (kN per kN):
 
-```
-        F · f · L
-δ  =  Σ ───────────       (qty × the term for each unique member)
-          A · E
-```
+$$\delta = \sum \frac{F\,f\,L}{A\,E} \qquad (\text{qty} \times \text{the term for each unique member})$$
 
 | Member | Qty | F (kN) | f | L (mm) | A (mm²) | Contribution (mm) |
 |---|---|---|---|---|---|---|
@@ -279,7 +257,7 @@ Remove the real loads and apply 1 kN down at L3. Reactions are 0.5 kN each. Solv
 | U2-L3 | 2 | 0.165 | 0.4356 | 3,360 | 113.1 | 0.0213 |
 | **Total** | | | | | | **4.20** |
 
-Midspan deflection = **4.20 mm**, below the 25 mm limit. (Units: F in kN, L in mm, A in mm², E = 200 kN/mm², so each term comes out in mm.)
+Midspan deflection = **4.20 mm**, below the 25 mm limit. (Units: $F$ in kN, $L$ in mm, $A$ in mm$^2$, $E = 200$ kN/mm$^2$, so each term comes out in mm.)
 
 ## 11. Mass
 
@@ -293,7 +271,11 @@ Midspan deflection = **4.20 mm**, below the 25 mm limit. (Units: F in kN, L in m
 | **One truss** | 21 | | | **61.57** |
 | **Bridge (2 trusses)** | 42 | | | **123.1** |
 
-Self-weight per truss = 61.57 × 9.81 / 1000 = 0.604 kN, already included in the joint loads of Section 3.
+Self-weight per truss:
+
+$$W = \frac{61.57 \times 9.81}{1000} = 0.604\ \text{kN}$$
+
+This is already included in the joint loads of Section 7.
 
 ## 12. Design iterations
 
