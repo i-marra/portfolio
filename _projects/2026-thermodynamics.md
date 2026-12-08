@@ -44,7 +44,6 @@ Redesign an automobile air-conditioning system to use R-1234yf instead of R-134a
 | Compressor isentropic efficiency | 0.75 |
 | Expansion valve | Isenthalpic ($$h_4 = h_3$$) |
 
-All R-1234yf properties come from the supplied course property tables. Absolute pressures are used throughout.
 
 ## Part A: Operating Pressures
 
