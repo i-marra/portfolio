@@ -358,13 +358,10 @@ Limits of these results: the sizes are trial sizes rather than catalog sizes, so
 
 1. **Build the Parker truss as designed:** 6 panels of 2.0 m, top chord 2.0 to 3.0 m high, with tubes of 20 x 2 mm (bottom chord, verticals, diagonals), 40 x 2 mm (top chord) and 50 x 2 mm (end posts). It meets every requirement with a minimum factor of safety of 2.32, a deflection of 4.20 mm and a mass of 123.1 kg.
 2. **Confirm real tubing before building.** The three sizes are trial sizes, so check that steel tubes close to these dimensions are available in A36 or an equivalent grade, and recheck the factor of safety with the real sizes.
-3. **Stiffen the longest light members.** The 20 x 2 mm tubes are very slender over their longest lengths, so I would use a slightly larger tube there, or add bracing, to prevent bending and vibration under foot traffic.
-4. **Design the joints and bracing.** The analysis assumes ideal pins. The real welded or bolted joints, the deck cross-beams that brace the compression members, and the railings still need to be designed and checked.
-5. **Keep the governing member in mind.** The top chord member U1-U2 controls the design (buckling, factor of safety 2.32), so check it first if the loads or sizes change.
+3. **Design the joints and bracing.** The analysis assumes ideal pins. The real welded or bolted joints, the deck cross-beams that brace the compression members, and the railings still need to be designed and checked.
 
 **What I learned.** The layout and the sizing strategy both matter. Moving the long diagonals from compression to tension (Howe to Pratt/Parker) saved about 20% of the mass, and giving each member group its own tube size saved another 49% over a single tube size. Buckling, not yielding, governs every compression member, so compression members are the ones worth making stiffer.
 
-**Limitations.** The tube sizes are trial sizes, not catalog sizes, so a real build would need to confirm available tubing and steel grade. The 20 x 2 mm tubes are very slender over their longest lengths (L/r above 500), so they would need stiffer sections in practice. Joints, bracing and the deck are not modeled, and the analysis assumes ideal pinned joints.
+**Limitations.** The tube sizes are trial sizes, not catalog sizes, so a real build would need to confirm available tubing and steel grade. Joints, bracing and the deck are not modeled, and the analysis assumes ideal pinned joints.
 
 
-Material properties come from standard A36 values.
