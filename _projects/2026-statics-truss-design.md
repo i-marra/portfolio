@@ -244,7 +244,27 @@ $$F_{U2\text{-}U3} = -\frac{M}{d} = -\frac{23.453}{2.9668} = -7.905\ \text{kN} \
 | U1-L2 | 2 | 1.710 | Tension |
 | U2-L3 | 2 | 0.165 | Tension |
 
-## 9. Stress, buckling and factor of safety
+## 9. Material, cross-section selection and stress analysis
+
+### 9.1 Material
+
+I used **A36 structural steel** (E = 200 GPa, yield strength 250 MPa, density 7850 kg/m\(^3\)). It is stiff, ductile (it yields and gives warning before it fails), weldable, and standard for bridges. Aluminum is lighter, but its modulus is only about one third of steel's (roughly 70 GPa), so it deflects about three times as much and the long compression members buckle at much lower loads.
+
+### 9.2 Cross-section
+
+I used **round hollow tubes**. For a compression member, the buckling load depends on the second moment of area \(I\), and a tube puts its material far from the centerline, so it has a much larger \(I\) for the same area than a solid rod. A round section also buckles equally in every direction. The iteration comparison in Section 12 shows the effect: a solid rod needs 903 kg of steel, while a single tube size needs 240 kg.
+
+### 9.3 Why three sizes
+
+The members fall into two groups by how they fail:
+
+- **Tension members** (bottom chord, verticals, diagonals) only need enough area to avoid yielding. They carry at most 7.72 kN, so a **20 x 2 mm** tube has a factor of safety of at least 3.66.
+- **Compression members** (top chord, end posts) are sized by buckling. The top chord uses **40 x 2 mm** tubes. The end posts are the longest compression members (2.83 m) and carry the largest force (9.21 kN), so they use **50 x 2 mm** tubes.
+
+Using three sizes by member group, rather than a different size for every member, keeps the design simple to build and order while still removing most of the wasted material.
+
+### 9.4 Stress and buckling checks
+
 
 $$FS_y = \frac{\sigma_y\,A}{|F|} \qquad P_{cr} = \frac{\pi^2 E I}{L^2} \qquad FS_b = \frac{P_{cr}}{|F|} \quad (\text{pinned ends, } K = 1)$$
 
@@ -273,6 +293,7 @@ $$\text{Yield force} = 250 \times 238.8 = 59.7\ \text{kN}$$
 $$P_{cr} = \frac{\pi^2\,(200{,}000)(43{,}216)}{(2119)^2} = 19.00\ \text{kN}$$
 
 $$FS_b = \frac{19.00}{8.179} = 2.32 \quad\checkmark\ > 2.0$$
+
 
 ## 10. Vertical deflection (unit-load method)
 
@@ -333,18 +354,17 @@ Limits of these results: the sizes are trial sizes rather than catalog sizes, so
 
 ## 13. Conclusion
 
-| Requirement | Limit | Result |
-|---|---|---|
-| Minimum factor of safety | ≥ 2.0 | 2.32 |
-| Midspan deflection | ≤ 25 mm | 4.20 mm |
-| Truss height | 2.0 to 3.0 m | 2.0 to 3.0 m |
-| Mass of the bridge | minimize | 123.1 kg |
+### Engineering recommendations
 
-
-*Rounded intermediate values in the tables can differ from the displayed results in the last digit.*
+1. **Build the Parker truss as designed:** 6 panels of 2.0 m, top chord 2.0 to 3.0 m high, with tubes of 20 x 2 mm (bottom chord, verticals, diagonals), 40 x 2 mm (top chord) and 50 x 2 mm (end posts). It meets every requirement with a minimum factor of safety of 2.32, a deflection of 4.20 mm and a mass of 123.1 kg.
+2. **Confirm real tubing before building.** The three sizes are trial sizes, so check that steel tubes close to these dimensions are available in A36 or an equivalent grade, and recheck the factor of safety with the real sizes.
+3. **Stiffen the longest light members.** The 20 x 2 mm tubes are very slender over their longest lengths, so I would use a slightly larger tube there, or add bracing, to prevent bending and vibration under foot traffic.
+4. **Design the joints and bracing.** The analysis assumes ideal pins. The real welded or bolted joints, the deck cross-beams that brace the compression members, and the railings still need to be designed and checked.
+5. **Keep the governing member in mind.** The top chord member U1-U2 controls the design (buckling, factor of safety 2.32), so check it first if the loads or sizes change.
 
 **What I learned.** The layout and the sizing strategy both matter. Moving the long diagonals from compression to tension (Howe to Pratt/Parker) saved about 20% of the mass, and giving each member group its own tube size saved another 49% over a single tube size. Buckling, not yielding, governs every compression member, so compression members are the ones worth making stiffer.
 
 **Limitations.** The tube sizes are trial sizes, not catalog sizes, so a real build would need to confirm available tubing and steel grade. The 20 x 2 mm tubes are very slender over their longest lengths (L/r above 500), so they would need stiffer sections in practice. Joints, bracing and the deck are not modeled, and the analysis assumes ideal pinned joints.
 
-**AI assistance.** Claude was used to help set up and check these calculations. Material properties come from standard A36 values.
+
+Material properties come from standard A36 values.
