@@ -350,7 +350,7 @@ The same Parker geometry and loading were analyzed with three sizing strategies.
 
 Iteration 1 needs a 38 mm solid rod everywhere because the longest compression members (the 2.83 m end posts) must resist buckling, and a solid rod gives little stiffness for its weight. Iteration 2 puts the same steel farther from the centerline, which raises I while cutting mass by about 73%. Iteration 3 notices that only the compression members (top chord and end posts) need the larger tubes: the bottom chord, verticals and diagonals are in tension and carry under 8 kN, so a 20 x 2 mm tube is enough for them. That cuts the mass another 49% from iteration 2, or 86% from iteration 1.
 
-Limits of these results: the sizes are trial sizes rather than catalog sizes, so a real design would have to confirm availability and the steel grade. The 20 x 2 mm tubes are also very slender for their length (L/r above 500 for the longest diagonals), which is fine for the analysis but would call for stiffer members in practice. Joints, lateral bracing and the deck are not included.
+Limits of these results: the sizes are trial sizes rather than catalog sizes, so a real design would have to confirm availability and the steel grade. Joints, lateral bracing and the deck are not included.
 
 ## 13. Conclusion
 
