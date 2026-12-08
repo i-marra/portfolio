@@ -3,7 +3,7 @@ layout: project
 title: Lightweight Pedestrian Truss Bridge (12 m Span)
 description: "Statics-based design of a 12 m steel Parker truss pedestrian bridge: method of joints, buckling and yield checks, unit-load deflection, and a three-iteration mass comparison ending at 123 kg."
 technologies: Statics, Method of joints and sections, Unit-load (virtual work) deflection, Euler buckling, Steel tube sizing
-image: /assets/images/final-drawing.png
+image: /assets/images/dimensions.png
 imagealt: "Dimensioned drawing of a 12 m Parker truss with a polygonal top chord and a tube schedule"
 featured: false
 ---
@@ -139,7 +139,7 @@ $$W = \rho\,A\,L\,g$$
 
 ## 7. Joint loads and reactions
 
-![Free-body diagram of one truss]({{ "/assets/images/free-body-diagram.png" | relative_url }})
+![Free-body diagram of one truss]({{ "/assets/images/bigfbd.png" | relative_url }})
 
 The diagram shows the deck load only; the table below adds self-weight.
 
@@ -165,7 +165,7 @@ $$\sum F_y = 0:\quad A_y = 15.6040 - 7.8020 = 7.8020\ \text{kN} \qquad A_x = 0$$
 
 ## 8. Member forces (method of joints)
 
-![Parker truss member forces]({{ "/assets/images/parker-forces.png" | relative_url }})
+![Parker truss member forces]({{ "/assets/images/weights.png" | relative_url }})
 
 ### Joint L0
 
