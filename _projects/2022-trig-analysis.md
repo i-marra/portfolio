@@ -4,7 +4,7 @@ title: Automobile A/C Refrigerant Conversion (R-134a to R-1234yf)
 description: Thermodynamic comparison of a vapor-compression A/C cycle before and after switching refrigerants, holding cooling capacity and saturation temperatures fixed.
 technologies: Thermodynamics, Refrigeration Cycles, Property Tables
 image: /assets/images/Screenshot2.png
-imagealt: Figure 1: Vapor-compression refrigeration cycle for the automobile A/C system (states 1 to 4).
+imagealt: Vapor-compression refrigeration cycle for the automobile A/C system (states 1 to 4).
 featured: false
 ---
 
