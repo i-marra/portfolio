@@ -87,7 +87,7 @@ Here $$s_{2s} = s_1 = 1.5987\ \text{kJ/(kg}\cdot\text{K)}$$ at $$P_2 = 13.023\ \
 
 $$s_1 = 1.5987 < s_g(50^\circ\text{C}) = 1.6092$$
 
-Because $$s_1 < s_g$$, **state 2s is inside the saturation dome** (a two-phase mixture), so the superheated table can't be used. Find the quality from entropy instead. At 50 °C, $$h_f = 269.85$$, $$h_g = 391.98$$ and $$h_{fg} = 122.13\ \text{kJ/kg}$$.
+Because $$s_1 < s_g$$, **state 2s is inside the saturation dome** (a two-phase mixture), so the superheated table can't be used. The quality must instead be found from entropy. At 50 °C, $$h_f = 269.85$$, $$h_g = 391.98$$ and $$h_{fg} = 122.13\ \text{kJ/kg}$$.
 
 $$x_{2s} = \frac{s_1 - s_f}{s_g - s_f} = \frac{1.5987 - 1.2312}{1.6092 - 1.2312} = \frac{0.3675}{0.3780} = 0.972$$
 
