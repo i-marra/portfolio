@@ -1,16 +1,35 @@
 ---
 layout: project
-title: "Lightweight Pedestrian Truss Bridge (12 m Span)"
+title: Lightweight Pedestrian Truss Bridge (12 m Span)
 description: "Statics-based design of a 12 m steel Parker truss pedestrian bridge: method of joints, buckling and yield checks, unit-load deflection, and a three-iteration mass comparison ending at 123 kg."
-technologies: [Statics, Method of joints and sections, Unit-load (virtual work) deflection, Euler buckling, Steel tube sizing]
-image: assets/images/final-drawing.png
+technologies: Statics, Method of joints and sections, Unit-load (virtual work) deflection, Euler buckling, Steel tube sizing
+image: /assets/images/final-drawing.png
 imagealt: "Dimensioned drawing of a 12 m Parker truss with a polygonal top chord and a tube schedule"
 featured: false
 ---
 
-# Lightweight Pedestrian Truss Bridge (12 m Span)
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']]
+  },
+  startup: {
+    ready: () => {
+      document.querySelectorAll('script[type^="math/tex"]').forEach(s => {
+        const display = s.type.includes('display');
+        const el = document.createElement(display ? 'div' : 'span');
+        el.textContent = display ? '\\[' + s.textContent + '\\]' : '\\(' + s.textContent + '\\)';
+        s.replaceWith(el);
+      });
+      MathJax.startup.defaultReady();
+    }
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 
-ENGRD 2020, Fall 2026
+**Course:** ENGRD 2020
 
 ## 1. Executive summary
 
@@ -81,6 +100,7 @@ Setup: 12 m span, 6 panels of 2.0 m. One side truss carries 15 kN (30 kN split b
 | U2-L3 | 2 | 2.00 | -2.70 | 3.3601 | 0.5952 | -0.8036 |
 
 Example (member U1-U2, from U1 at (2, 2.0) to U2 at (4, 2.7)):
+
 $$L = \sqrt{2.0^2 + 0.7^2} = 2.1190\ \text{m}$$
 
 $$\cos\theta = \frac{2.0}{2.1190} = 0.9439 \qquad \sin\theta = \frac{0.7}{2.1190} = 0.3304$$
@@ -96,7 +116,9 @@ $$\cos\theta = \frac{2.0}{2.1190} = 0.9439 \qquad \sin\theta = \frac{0.7}{2.1190
 | diagonal | 20 x 2 | 113.1 | 4,637 |
 
 Section formulas:
+
 $$A = \frac{\pi\,(D^2 - d^2)}{4} \qquad I = \frac{\pi\,(D^4 - d^4)}{64} \qquad d = D - 2t$$
+
 Weight of one member:
 
 $$W = \rho\,A\,L\,g$$
@@ -146,14 +168,19 @@ $$\sum F_y = 0:\quad A_y = 15.6040 - 7.8020 = 7.8020\ \text{kN} \qquad A_x = 0$$
 ![Parker truss member forces]({{ "/assets/images/parker-forces.png" | relative_url }})
 
 ### Joint L0
+
 $$\sum F_y = 0:\quad A_y - P + e\sin\theta = 0 \;\Rightarrow\; e = \frac{P - A_y}{\sin\theta} = \frac{1.2916 - 7.8020}{0.7071} = -9.207\ \text{kN}\ \text{(compression)}$$
 
 $$\sum F_x = 0:\quad a + e\cos\theta = 0 \;\Rightarrow\; a = -(-9.207)(0.7071) = 6.510\ \text{kN}\ \text{(tension)}$$
+
 ### Joint L1
+
 $$\sum F_x = 0:\quad -a + b = 0 \;\Rightarrow\; b = 6.510\ \text{kN}\ \text{(tension)}$$
 
 $$\sum F_y = 0:\quad v_1 - P = 0 \;\Rightarrow\; v_1 = 2.526\ \text{kN}\ \text{(tension)}$$
+
 ### Joint U1 (two unknowns, t1 and d1)
+
 $$\sum F_x:\quad t_1\cos\theta_{t1} + d_1\cos\theta_{d1} = e\cos\theta_e$$
 
 $$\sum F_y:\quad t_1\sin\theta_{t1} + d_1\sin\theta_{d1} = e\sin\theta_e + v_1 + P$$
@@ -163,11 +190,15 @@ $$0.9439\,t_1 + 0.7071\,d_1 = -6.5104$$
 $$0.3304\,t_1 - 0.7071\,d_1 = -3.9110$$
 
 $$t_1 = -8.179\ \text{kN}\ \text{(compression)} \qquad d_1 = 1.710\ \text{kN}\ \text{(tension)}$$
+
 ### Joint L2
+
 $$\sum F_x = 0:\quad -b + c - d_1\cos\theta = 0 \;\Rightarrow\; c = 6.510 + (1.710)(0.7071) = 7.720\ \text{kN}\ \text{(tension)}$$
 
 $$\sum F_y = 0:\quad v_2 - d_1\sin\theta - P = 0 \;\Rightarrow\; v_2 = 2.5415 + (1.710)(-0.7071) = 1.332\ \text{kN}\ \text{(tension)}$$
+
 ### Joint U2 (two unknowns, t2 and d2)
+
 $$\sum F_x:\quad t_2\cos\theta_{t2} + d_2\cos\theta_{d2} = t_1\cos\theta_{t1}$$
 
 $$\sum F_y:\quad t_2\sin\theta_{t2} + d_2\sin\theta_{d2} = t_1\sin\theta_{t1} + v_2 + P$$
@@ -177,14 +208,18 @@ $$0.9889\,t_2 + 0.5952\,d_2 = -7.7195$$
 $$0.1483\,t_2 - 0.8036\,d_2 = -1.3050$$
 
 $$t_2 = -7.905\ \text{kN}\ \text{(compression)} \qquad d_2 = 0.165\ \text{kN}\ \text{(tension)}$$
+
 ### Joint L3 (midspan, symmetric)
 $\sum F_x = 0$ is satisfied by symmetry.
 
 $$\sum F_y = 0:\quad v_3 - 2\,d_2\sin\theta - P = 0 \;\Rightarrow\; v_3 = 2.5597 + 2(0.165)(-0.8036) = 2.295\ \text{kN}\ \text{(tension)}$$
+
 ### Joint U3 (check)
+
 $$\sum F_y = -2\,t_2\sin\theta - v_3 - P = -2(-7.905)(0.1483) - 2.295 - 0.0502 \approx 0 \quad\checkmark$$
 
 Check by the method of sections (cut through U2-U3, U2-L3, L2-L3, moments about L3):
+
 $$M_{L3} = A_y(6) - \left[P_{L0}(6) + P_{L1}(4) + P_{L2}(2) + P_{U1}(4) + P_{U2}(2)\right] = 23.453\ \text{kN·m}$$
 
 $$d = \left|\cos\theta\,(y_{U2} - 0) - (x_{U2} - 6)\sin\theta\right| = 2.9668\ \text{m}$$
@@ -228,6 +263,7 @@ $$FS_y = \frac{\sigma_y\,A}{|F|} \qquad P_{cr} = \frac{\pi^2 E I}{L^2} \qquad FS
 **Minimum factor of safety = 2.32** (required 2.0): the governing member is U1-U2 in buckling. D/t is at most 25, well under the local-buckling limit $0.11\,E/\sigma_y = 88$.
 
 Worked example, U1-U2 (40 x 2 mm pipe):
+
 $$A = \frac{\pi\,(40^2 - 36^2)}{4} = 238.8\ \text{mm}^2 \qquad I = \frac{\pi\,(40^4 - 36^4)}{64} = 43{,}216\ \text{mm}^4$$
 
 $$\text{Yield force} = 250 \times 238.8 = 59.7\ \text{kN}$$
