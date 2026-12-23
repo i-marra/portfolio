@@ -9,8 +9,8 @@ permalink: /cv/
 
 
 ---
-[//]: # (
-## Objective
+
+[//]: # (## Objective
 One or two sentences: what you are studying, and what you are looking for next.
 
 ---
@@ -56,6 +56,4 @@ One or two sentences: what you are studying, and what you are looking for next.
 ---
 
 ## References
-Available upon request.
-
-)
+Available upon request.)
