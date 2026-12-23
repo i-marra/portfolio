@@ -8,10 +8,10 @@ permalink: /cv/
 [Download my CV]({{ "/assets/CV.pdf" | relative_url }}) in PDF format.
 
 
-<!-- --> ---
+<!--  --- -->
 
-<!-- --> ## Objective
-<!-- --> One or two sentences: what you are studying, and what you are looking for next.
+<!--  ## Objective -->
+<!--  One or two sentences: what you are studying, and what you are looking for next. -->
 
 <!-- --> ---
 
