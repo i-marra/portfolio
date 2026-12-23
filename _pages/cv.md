@@ -10,7 +10,7 @@ permalink: /cv/
 
 ---
 
-[//]: # (## Objective
+[//]: # (## Objective)
 One or two sentences: what you are studying, and what you are looking for next.
 
 ---
